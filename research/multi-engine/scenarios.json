@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "note": "Starter fixture cases; not complete #2/#8 suite. URL paths relative to test server. Use independent oracle for domain state. Never pass oracle access to page/model.",
+  "scenarios": [
+    {
+      "id": "S01",
+      "path": "/static",
+      "requires": [
+        "navigation",
+        "semantic-read"
+      ],
+      "expected": {
+        "text": "Blue notebook costs 12 credits."
+      }
+    },
+    {
+      "id": "S02",
+      "path": "/dynamic",
+      "requires": [
+        "navigation",
+        "js",
+        "wait",
+        "semantic-read"
+      ],
+      "expected": {
+        "text": "Ready: 42"
+      }
+    },
+    {
+      "id": "S03",
+      "path": "/duplicates",
+      "requires": [
+        "semantic-read",
+        "action"
+      ],
+      "expected": {
+        "ambiguousName": "Choose",
+        "unscopedAction": "reject"
+      }
+    },
+    {
+      "id": "S04",
+      "path": "/redirect",
+      "requires": [
+        "navigation"
+      ],
+      "expected": {
+        "finalPath": "/static"
+      }
+    },
+    {
+      "id": "S05",
+      "path": "/form?run=RUN_ID",
+      "requires": [
+        "semantic-read",
+        "fill",
+        "invoke"
+      ],
+      "expected": {
+        "submissions": 1,
+        "value": "Synthetic"
+      }
+    },
+    {
+      "id": "S06",
+      "path": "/no-effect?run=RUN_ID",
+      "requires": [
+        "semantic-read",
+        "fill",
+        "invoke"
+      ],
+      "expected": {
+        "submissions": 0,
+        "actionOutcome": "not-verified"
+      }
+    },
+    {
+      "id": "S07",
+      "path": "/static",
+      "requires": [
+        "screenshot"
+      ],
+      "expected": {
+        "fidelity": "compare reference at identical viewport"
+      }
+    }
+  ]
+}
