@@ -6,7 +6,8 @@
     "node": ">=22"
   },
   "scripts": {
-    "test": "node --test"
+    "test": "node test/platform-matrix.mjs --run",
+    "test:matrix": "node test/platform-matrix.mjs --run"
   },
   "dependencies": {
     "playwright": "1.66.1"
