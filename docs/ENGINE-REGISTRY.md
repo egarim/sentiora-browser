@@ -5,7 +5,7 @@
 ## Engines
 - `chromium` — the default.
 - `blood` — optional, capability-negotiated.
-- `lightpanda` — optional, capability-negotiated.
+- `lightpanda` — optional, capability-negotiated, off by default; see `LIGHTPANDA.md`.
 - `auto` — resolves to `chromium`.
 
 `select(name = 'chromium', { capabilities })` probes the provider, checks the version and capabilities, then calls `start()`. It never installs or downloads a binary.
