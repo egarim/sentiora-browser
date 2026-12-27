@@ -76,3 +76,44 @@ export function createEngineRegistry({ providers = {} } = {}) {
 export function stampReceipt(receipt, selection) {
   return { ...receipt, engine: selection.actual ?? selection.engine };
 }
+
+// ---- Engine selection with verified-capability negotiation ----
+// Chromium is the default; automatic selection is off; an engine is only
+// selected when every required capability is explicitly verified.
+
+export const AUTO_SELECT = false;
+
+function normalizeEngines(engines) {
+  const list = Array.isArray(engines)
+    ? engines
+    : Object.entries(engines ?? {}).map(([id, e]) => ({ id, ...e }));
+  const map = new Map();
+  for (const e of list) {
+    if (!e || typeof e.id !== 'string') throw new TypeError('engine entry needs a string id');
+    map.set(e.id, Object.freeze({ id: e.id, enabled: e.enabled !== false, capabilities: Object.freeze({ ...(e.capabilities ?? {}) }) }));
+  }
+  return map;
+}
+
+/** Build a registry of `{ id, enabled, capabilities: { name: { verified } } }` entries. */
+export function createRegistry({ engines = [] } = {}) {
+  const map = normalizeEngines(engines);
+  return { engines: map, get: (id) => map.get(id), has: (id) => map.has(id) };
+}
+
+export const defaultRegistry = createRegistry({
+  engines: [{ id: DEFAULT_ENGINE, enabled: true, capabilities: Object.fromEntries(KNOWN_CAPABILITIES.map((c) => [c, { verified: true }])) }],
+});
+
+export function selectEngine({ registry = defaultRegistry, requested, requiredCapabilities = [] } = {}) {
+  const id = requested ?? DEFAULT_ENGINE;
+  const entry = registry.get(id);
+  if (!entry || !entry.enabled) {
+    throw new EngineError('ENGINE_UNAVAILABLE', `engine not available: ${String(id)}`, { requested: id, autoSelect: AUTO_SELECT });
+  }
+  const denied = requiredCapabilities.filter((c) => entry.capabilities[c]?.verified !== true);
+  if (denied.length) {
+    throw new EngineError('CAPABILITY_DENIED', `${id} has no verified capability: ${denied.join(', ')}`, { engineId: id, denied });
+  }
+  return { engineId: id, autoSelect: AUTO_SELECT };
+}
