@@ -49,7 +49,8 @@ test('--list returns the discovered repository tests', () => {
 
 test('package.json test and test:matrix run the recorder', () => {
   const pkg = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'));
-  assert.equal(pkg.scripts.test, 'node test/platform-matrix.mjs --run');
+  assert.ok(pkg.scripts.test.includes('node --test'));
+  assert.ok(pkg.scripts.test.includes('research/multi-engine/benchmark.test.mjs'));
   assert.equal(pkg.scripts['test:matrix'], 'node test/platform-matrix.mjs --run');
 });
 

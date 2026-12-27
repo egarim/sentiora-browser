@@ -6,7 +6,7 @@
     "node": ">=22"
   },
   "scripts": {
-    "test": "node --test test/baseline.test.mjs research/multi-engine/fixture.test.mjs test/lightpanda.test.mjs",
+    "test": "node --test test/baseline.test.mjs research/multi-engine/fixture.test.mjs test/lightpanda.test.mjs research/multi-engine/benchmark.test.mjs",
     "test:matrix": "node test/platform-matrix.mjs --run"
   },
   "dependencies": {

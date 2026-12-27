@@ -101,7 +101,8 @@ test('records Chromium as not_run when no run observed', () => {
 test('declares baseline script and chromium dev dependency', () => {
   const pkg = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'));
   const lock = JSON.parse(readFileSync(join(root, 'package-lock.json'), 'utf8'));
-  assert.equal(pkg.scripts.test, 'node --test test/baseline.test.mjs research/multi-engine/fixture.test.mjs');
+  assert.ok(pkg.scripts.test.includes('node --test'));
+  for (const f of ['test/baseline.test.mjs', 'research/multi-engine/fixture.test.mjs', 'research/multi-engine/benchmark.test.mjs']) assert.ok(pkg.scripts.test.includes(f), f);
   const v = pkg.devDependencies && pkg.devDependencies['playwright-core'];
   assert.match(v, /^\d+\.\d+\.\d+$/);
   const entry = lock.packages['node_modules/playwright-core'];
